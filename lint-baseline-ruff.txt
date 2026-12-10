@@ -1,0 +1,26 @@
+gguf-tools/deepseek4_vision.py:24:5: F401 [*] `glm53_quantize.QTYPE_NAMES` imported but unused
+gguf-tools/deepseek4_vision.py:32:5: F401 [*] `glm53_quantize.pack_string` imported but unused
+gguf-tools/glm53_validate_gguf.py:12:5: F401 [*] `glm53_quantize.GGUF_ARRAY` imported but unused
+gguf-tools/glm53_vision.py:32:5: F401 [*] `glm53_quantize.kv_u64` imported but unused
+gguf-tools/quality-testing/compare_scores.py:73:5: F841 Local variable `top_logprob_count` is assigned to but never used
+gguf-tools/qwen4_iq2.py:117:5: E731 Do not assign a `lambda` expression, use a `def`
+gguf-tools/qwen4_native_ngrams.py:173:9: E731 Do not assign a `lambda` expression, use a `def`
+gguf-tools/qwen4_pack_to_qwen4exp.py:38:8: F401 [*] `sys` imported but unused
+gguf-tools/qwen4_pack_to_qwen4exp.py:351:26: F722 Syntax error in forward annotation: Unexpected token at the end of an expression
+gguf-tools/qwen4_pack_to_qwen4exp.py:351:57: F722 Syntax error in forward annotation: Unexpected token at the end of an expression
+gguf-tools/qwen4_pack_to_qwen4exp.py:378:28: F722 Syntax error in forward annotation: Unexpected token at the end of an expression
+gguf-tools/qwen4_pack_to_qwen4exp.py:378:56: F722 Syntax error in forward annotation: Unexpected token at the end of an expression
+gguf-tools/tests/test_qwen4_native_ngrams.py:80:43: E701 Multiple statements on one line (colon)
+gguf-tools/tests/test_qwen4_native_ngrams.py:86:65: E701 Multiple statements on one line (colon)
+gguf-tools/tests/test_qwen4_native_ngrams.py:129:58: E701 Multiple statements on one line (colon)
+gguf-tools/tests/test_qwen4_native_ngrams.py:134:59: E701 Multiple statements on one line (colon)
+gguf-tools/tests/test_qwen4_native_ngrams.py:139:61: E701 Multiple statements on one line (colon)
+gguf-tools/tests/test_qwen4_native_ngrams.py:145:59: E701 Multiple statements on one line (colon)
+tests/test_deepseek41_conversion.py:21:1: E402 Module level import not at top of file
+tests/test_deepseek41_conversion.py:23:1: E402 Module level import not at top of file
+tests/test_deepseek41_conversion.py:24:1: E402 Module level import not at top of file
+tests/test_deepseek41_conversion.py:25:1: E402 Module level import not at top of file
+tests/test_deepseek41_manifest.py:20:1: E402 Module level import not at top of file
+tests/test_deepseek41_manifest.py:21:1: E402 Module level import not at top of file
+tests/test_deepseek41_manifest.py:22:1: E402 Module level import not at top of file
+tests/test_qwen4_logit_dump.py:25:5: E731 Do not assign a `lambda` expression, use a `def`

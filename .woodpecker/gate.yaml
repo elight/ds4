@@ -1,0 +1,32 @@
+# The merge gate for this repo, run by the house Woodpecker server on llmbox
+# (elight/llmbox ADR-222). There is no webhook: an in-box poller asks GitHub
+# whether branch heads moved and asks Woodpecker to build, so builds arrive as
+# `manual` events — that is why `manual` is listed in `when:`. Registering this
+# repo with the poller is one env file: elight/llmbox services/ci/watch/ds4.env
+#
+# FORK RULE (t_aadcebe0): this gate judges OUR branch only and must never fail
+# on inherited upstream debt. It is a RATCHET: 26 ruff findings + 6 shellcheck findings recorded from
+# main on 2026-12-10 with the exact tools this gate pins (ruff 0.9.6 + bookworm shellcheck 0.9.0).
+# New findings fail; paid-off lines must be deleted from the baseline file so
+# the ratchet cannot loosen. Every check judges the FULL tree, so the built-in
+# shallow clone is enough.
+#
+# Scope note: the CUDA/C++ kernels (88 C files) are NOT built here — no CUDA on
+# the house CI box (card rule). The ratchet covers the Python layer and the
+# shell scripts; upstream's build matrix keeps building the kernels.
+
+when:
+  event: [push, pull_request, manual]
+
+labels:
+  role: fast
+
+steps:
+  - name: gate
+    image: python:3.13-bookworm
+    commands:
+      - "apt-get update -qq"
+      - "apt-get install -y -qq --no-install-recommends ca-certificates shellcheck"
+      - "pip install -q ruff==0.9.6"
+      - "python3 tools/ruff_baseline.py ."
+      - "python3 tools/shellcheck_baseline.py ."
